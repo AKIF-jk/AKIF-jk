@@ -1,4 +1,4 @@
-# Akif Jawad Khan
+# Akif Jawad
 
 **AI/ML engineer · computer vision · LLMs · GPU performance**
 
