@@ -1,42 +1,44 @@
 # Akif Jawad Khan
 
-AI/ML engineer focused on **computer vision and generative models**. I build models that explain themselves, restore and generate images, and run fast, then package them so they can actually be used: ONNX export, FastAPI and Docker backends, Gradio demos. Final Year Student of Computer science at FAST-NUCES. 
+**AI/ML engineer · computer vision · LLMs · GPU performance**
 
-[![GitHub](https://img.shields.io/badge/-GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/AKIF-jk)
+Final-year Computer Science student at **FAST-NUCES Islamabad** (graduating May 2027), based in Rawalpindi. I take models from experiment to something runnable and measured: held-out test sets, baselines, latency targets, and honest negative results.
+
+**Open to internships and entry-level roles** in AI engineering, computer vision and ML systems. On-site in Islamabad/Rawalpindi or remote.
+
 [![Email](https://img.shields.io/badge/-Email-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:akifJawad@proton.me)
 [![LinkedIn](https://img.shields.io/badge/-LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/akif-jawad-6ba39a288/)
 [![Hugging Face](https://img.shields.io/badge/-Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/AkifJK)
+[![GitHub](https://img.shields.io/badge/-GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/AKIF-jk)
 
 ## Selected work
 
-**[Explainable Defect Inspector](https://github.com/AKIF-jk/xAI_Defects)** · [live demo](https://huggingface.co/spaces/AkifJK/xAI_Defect)
-Zero/few-shot industrial anomaly detection on MVTec AD. Frozen OpenCLIP ViT-L/14 backbone with AdaptCLIP adapters, pixel-level Grad-CAM heatmaps, SHAP patch attribution, and an LLM that turns the top patches into a one-sentence explanation a non-ML inspector can read. Served as a Gradio app on Hugging Face Spaces.
-`PyTorch` `OpenCLIP` `Captum` `SHAP` `Gradio`
+| Project | What it is | Headline result |
+|---|---|---|
+| **[TrialMatch](https://github.com/AKIF-jk/trialmatch)** · [video](https://youtu.be/ii5_kt-9xic) · [adapters](https://huggingface.co/AkifJK/trialmatch-qwen2.5-1.5b-lora) | LoRA-tuned Qwen2.5-1.5B that screens patients against clinical-trial criteria and cites the supporting sentences. KV-cache, tiled-attention and speculative decoders written from scratch. | Macro-F1 **0.431** vs 0.226 baseline on held-out patients; KV cache **15.7x** faster; 487 tests; test set opened once |
+| **[Explainable Defect Inspector](https://github.com/AKIF-jk/xAI_Defects)** · [live demo](https://huggingface.co/spaces/AkifJK/xAI_Defect) | Zero-shot industrial anomaly detection on a frozen OpenCLIP ViT-L/14 with AdaptCLIP adapters, Grad-CAM, SHAP and a one-sentence explanation for non-ML inspectors. | **84.3%** image AUROC, 0-shot on MVTec AD; runs as a free CPU Space |
+| **[Image Restoration and Face-to-Sketch GAN](https://github.com/AKIF-jk/Generative_AI)** | Restores noisy, blurred and occluded photos; routes by corruption type; generates sketches from faces. Optuna, ONNX, FastAPI, Docker, React. | SSIM **0.897** over 36,690 restorations; corruption classifier **99.2%**; routed specialists scored lower (0.763), reported as is |
+| **[GPU-Accelerated KLT Tracker](https://github.com/AKIF-jk/cuda-klt-tracker)** (team of 3) | Sequential C++ feature tracker taken to CUDA after profiling with gprof; OpenACC rewrite for comparison. | **10.85x** faster on 4K video (81.3 s to 7.5 s); OpenACC reached 1.32x |
+| **[Vision-Based Tetris Advisor](https://github.com/AKIF-jk/vision-Tetris)** | Classical OpenCV pipeline (Otsu, perspective warp, HSV masking, Hu moments) reads a screenshot and recommends the best move. No deep learning, no GPU. | **107 / 107** pieces classified correctly at about 100-300 ms per frame |
+| **SmartBid** (private repo, walkthrough on request) | Retrieval-augmented agent that matches freelance projects to an agency portfolio and drafts evidence-backed bid briefs for human review. I own the agents layer in a team of 3. | Skill-extraction F1 **0.990**; p50 retrieval **78.9 ms** vs 2,000 ms target; 196 tests |
 
-**[Image Restoration and Face-to-Sketch GAN](https://github.com/AKIF-jk/Generative_AI)**
-Oxford-IIIT Pet restoration under salt-and-pepper noise, Gaussian blur and occlusion, using the official splits and seeded, replayable corruption manifests. A single universal restoration autoencoder reaches mean SSIM 0.897 across 36,690 test restorations; a corruption classifier (99.2% accuracy, 0.987 macro-F1) then hard-routes each image to one of three specialist autoencoders. Also a conditional GAN for face-to-sketch on FS2K, tuned with Optuna, exported to ONNX and served through FastAPI, Docker and a React front end.
-`PyTorch` `Optuna` `ONNX Runtime` `FastAPI` `Docker` `React`
+## What I work with
 
-**[GPU-Accelerated KLT Feature Tracker](https://github.com/AKIF-jk/cuda-klt-tracker)**
-Team project taking a sequential C++ KLT tracker from CPU baseline to **10.85x** faster tracking with CUDA (7.5 s vs 81.3 s on 100 frames of 4K video, 5000 features). Profiled with gprof first; the speedup came from cutting host-device transfers, coalescing memory access, and using shared and constant memory. An OpenACC rewrite reached 1.32x on the same workload.
-`CUDA` `OpenACC` `C++` `gprof` `Nsight`
+- **Models and training:** PyTorch, Hugging Face Transformers / PEFT (LoRA), scikit-learn, Optuna, Weights & Biases
+- **Vision:** OpenCV, OpenCLIP, GANs and autoencoders, Grad-CAM, SHAP
+- **Retrieval and agents:** hybrid BM25 + dense retrieval (pgvector), reranking, human-in-the-loop decision layers
+- **Serving:** FastAPI, Docker, ONNX Runtime, Gradio, Hugging Face Spaces, React
+- **Performance:** CUDA, OpenACC, C/C++, gprof, NVIDIA Nsight Systems
+- **Languages:** Python, C/C++, SQL, Java, JavaScript
 
-**[Vision-Based Tetris Advisor](https://github.com/AKIF-jk/vision-Tetris)**
-Classical computer vision pipeline in OpenCV: Otsu thresholding, perspective warp, HSV masking, connected components and Hu moments to read a board from a screenshot, then a Dellacherie-heuristic engine picks the move. 107 of 107 validation pieces classified correctly at roughly 100-300 ms per frame, with no deep learning and no GPU.
-`OpenCV` `NumPy`
+## Interests
 
-## Toolbox
-
-- **Models and training:** PyTorch, torchvision, scikit-learn, scikit-image, Optuna, Weights & Biases
-- **Vision and generative:** conditional GANs, CLIP / OpenCLIP, Grad-CAM, SHAP, OpenCV
-- **Serving and deployment:** ONNX / ONNX Runtime, FastAPI, Docker, Gradio, React (Vite)
-- **Performance:** CUDA, OpenACC, C/C++, profiling with gprof and Nsight Systems
-- **Languages:** Python, C/C++, CUDA, JavaScript, Java
+Video analytics, industrial vision, explainable models, and fast ML inference.
 
 <details>
   <summary>Other software engineering projects</summary>
 
 - **[LifeLine](https://github.com/AKIF-jk/LifeLine)**: blood bank management system in Java 17, JavaFX and SQLite with layered architecture, role-based access control and JUnit tests.
-- Also on my profile: [Plagiarism Detector](https://github.com/AKIF-jk/Plagiarism-Detector), [Temporal Graph Analytics for Football](https://github.com/AKIF-jk/Temporal-Graph-Analytics-for-Football) and [GitLite](https://github.com/AKIF-jk/GitLite---Simplified-Version-Control-System-).
+- [Plagiarism Detector](https://github.com/AKIF-jk/Plagiarism-Detector), [Temporal Graph Analytics for Football](https://github.com/AKIF-jk/Temporal-Graph-Analytics-for-Football), [GitLite](https://github.com/AKIF-jk/GitLite---Simplified-Version-Control-System-)
 
 </details>
