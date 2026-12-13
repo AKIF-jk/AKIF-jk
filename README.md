@@ -2,9 +2,7 @@
 
 **AI/ML engineer · computer vision · LLMs and agents · GPU performance**
 
-Final-year Computer Science student at **FAST-NUCES Islamabad** (graduating May 2027), based in Rawalpindi. I take models from experiment to something runnable and measured: held-out test sets, baselines, latency targets, and honest negative results.
-
-**Open to internships and entry-level roles** in AI engineering, computer vision and ML systems. On-site in Islamabad/Rawalpindi or remote.
+Final-year Computer Science student at **FAST-NUCES Islamabad** (graduating May 2027), based in Rawalpindi.
 
 [![Email](https://img.shields.io/badge/-Email-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:akifJawad@proton.me)
 [![LinkedIn](https://img.shields.io/badge/-LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/akif-jawad-6ba39a288/)
